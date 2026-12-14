@@ -1,0 +1,913 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>半老性自由管_中老年生活自主指南_半老性自由管社区</title>
+<meta name="description" content="半老性自由管是面向中老年群体的生活自主与健康管理平台，分享半老性自由管理念、日常养生、兴趣社群与自主生活实践，助力从容优雅的第二人生。">
+<meta name="keywords" content="半老性自由管,中老年生活自主,第二人生,健康管理,兴趣社群">
+<link rel="preconnect" href="https://images.unsplash.com">
+<style>
+:root{
+  --brand:#2f6b64;
+  --brand-deep:#1f4a45;
+  --brand-light:#e3f0ed;
+  --accent:#c96f4a;
+  --accent-light:#f6e4dc;
+  --ink:#22302e;
+  --gray:#5d6b69;
+  --line:#d6e2df;
+  --bg:#f4f8f7;
+  --card:#ffffff;
+  --radius:16px;
+  --shadow:0 6px 22px rgba(31,74,69,.08);
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  font-family:"PingFang SC","Microsoft YaHei","Hiragino Sans GB",system-ui,sans-serif;
+  color:var(--ink);background:var(--bg);line-height:1.75;
+  font-size:16px;
+}
+img{max-width:100%;height:auto;display:block}
+a{color:inherit;text-decoration:none}
+ul{list-style:none}
+.container{width:min(1180px,92%);margin:0 auto}
+
+/* ============ header ============ */
+header{
+  position:sticky;top:0;z-index:100;
+  background:rgba(244,248,247,.94);
+  backdrop-filter:blur(10px);
+  border-bottom:1px solid var(--line);
+}
+.nav-wrap{
+  display:flex;align-items:center;justify-content:space-between;
+  gap:1rem;padding:.8rem 0;
+}
+.logo{
+  display:flex;align-items:center;gap:.55rem;
+  font-weight:800;font-size:1.18rem;letter-spacing:.5px;color:var(--brand-deep);
+}
+.logo .dot{
+  width:30px;height:30px;border-radius:9px;
+  background:linear-gradient(135deg,var(--brand),var(--accent));
+  display:grid;place-items:center;color:#fff;font-size:.85rem;font-weight:700;
+}
+nav.desk ul{display:flex;gap:1.35rem;align-items:center}
+nav.desk a{
+  font-size:.93rem;color:var(--gray);padding:.3rem 0;position:relative;
+  transition:color .25s;
+}
+nav.desk a::after{
+  content:"";position:absolute;left:0;bottom:-2px;width:0;height:2px;
+  background:var(--accent);transition:width .25s;border-radius:2px;
+}
+nav.desk a:hover,nav.desk a:focus-visible{color:var(--brand-deep);outline:none}
+nav.desk a:hover::after,nav.desk a:focus-visible::after{width:100%}
+.nav-actions{display:flex;align-items:center;gap:.6rem}
+.search-mini{
+  display:flex;align-items:center;gap:.4rem;
+  background:var(--card);border:1px solid var(--line);
+  border-radius:999px;padding:.32rem .55rem .32rem .85rem;
+}
+.search-mini input{
+  border:none;outline:none;background:transparent;font-size:.86rem;
+  width:8.5rem;color:var(--ink);font-family:inherit;
+}
+.search-mini button{
+  border:none;background:var(--brand);color:#fff;border-radius:999px;
+  padding:.28rem .7rem;font-size:.8rem;cursor:pointer;font-family:inherit;
+  transition:background .25s;
+}
+.search-mini button:hover{background:var(--brand-deep)}
+.burger{
+  display:none;flex-direction:column;gap:4px;cursor:pointer;
+  background:none;border:none;padding:.4rem;
+}
+.burger span{width:22px;height:2px;background:var(--brand-deep);border-radius:2px;transition:.3s}
+.burger.active span:nth-child(1){transform:translateY(6px) rotate(45deg)}
+.burger.active span:nth-child(2){opacity:0}
+.burger.active span:nth-child(3){transform:translateY(-6px) rotate(-45deg)}
+#mobileMenu{
+  display:none;flex-direction:column;gap:.2rem;
+  padding:.5rem 0 1rem;border-top:1px solid var(--line);
+}
+#mobileMenu.open{display:flex}
+#mobileMenu a{
+  padding:.7rem .3rem;font-size:.95rem;color:var(--gray);
+  border-bottom:1px dashed var(--line);
+}
+#mobileMenu a:last-child{border-bottom:none}
+
+/* ============ hero ============ */
+.hero{
+  position:relative;overflow:hidden;
+  padding:clamp(2.6rem,6vw,5rem) 0 clamp(2.4rem,5vw,4rem);
+  background:
+    radial-gradient(circle at 88% 12%,rgba(201,111,74,.14),transparent 46%),
+    radial-gradient(circle at 6% 88%,rgba(47,107,100,.16),transparent 50%),
+    var(--bg);
+}
+.hero-grid{
+  display:grid;grid-template-columns:1.05fr .95fr;gap:clamp(1.5rem,4vw,3.5rem);
+  align-items:center;
+}
+.hero h1{
+  font-size:clamp(1.85rem,4.2vw,3rem);
+  line-height:1.28;letter-spacing:.5px;color:var(--brand-deep);
+  margin-bottom:1rem;
+}
+.hero h1 em{color:var(--accent);font-style:normal}
+.hero p.lead{
+  font-size:clamp(.95rem,1.6vw,1.06rem);color:var(--gray);
+  max-width:34rem;margin-bottom:1.6rem;
+}
+.hero-btns{display:flex;flex-wrap:wrap;gap:.8rem}
+.btn{
+  display:inline-block;padding:.7rem 1.5rem;border-radius:999px;
+  font-size:.93rem;font-weight:600;cursor:pointer;border:1px solid transparent;
+  font-family:inherit;transition:transform .2s,box-shadow .2s,background .25s;
+}
+.btn.primary{background:var(--brand);color:#fff;box-shadow:0 6px 16px rgba(47,107,100,.28)}
+.btn.primary:hover{background:var(--brand-deep);transform:translateY(-2px)}
+.btn.ghost{background:transparent;color:var(--brand-deep);border-color:var(--brand)}
+.btn.ghost:hover{background:var(--brand-light);transform:translateY(-2px)}
+.hero-figure{position:relative}
+.hero-figure img{
+  border-radius:24px;box-shadow:var(--shadow);aspect-ratio:4/3;object-fit:cover;
+}
+.hero-badge{
+  position:absolute;left:-.6rem;bottom:1.2rem;
+  background:var(--card);border-radius:14px;padding:.7rem 1rem;
+  box-shadow:var(--shadow);display:flex;gap:.75rem;align-items:center;
+}
+.hero-badge b{font-size:1.3rem;color:var(--accent);line-height:1}
+.hero-badge small{display:block;font-size:.72rem;color:var(--gray)}
+.stats{
+  display:grid;grid-template-columns:repeat(4,1fr);gap:.8rem;
+  margin-top:clamp(2rem,4vw,3rem);
+}
+.stat{
+  background:var(--card);border-radius:var(--radius);padding:1rem .9rem;
+  border:1px solid var(--line);text-align:center;
+}
+.stat b{display:block;font-size:clamp(1.2rem,2.6vw,1.65rem);color:var(--brand-deep)}
+.stat span{font-size:.78rem;color:var(--gray)}
+
+/* ============ section base ============ */
+section{padding:clamp(2.6rem,5vw,4.5rem) 0}
+.sec-head{max-width:44rem;margin-bottom:2rem}
+.kicker{
+  display:inline-block;font-size:.75rem;letter-spacing:2px;font-weight:700;
+  color:var(--accent);background:var(--accent-light);
+  padding:.22rem .7rem;border-radius:999px;margin-bottom:.8rem;
+}
+.sec-head h2{
+  font-size:clamp(1.4rem,3vw,2rem);color:var(--brand-deep);
+  line-height:1.35;margin-bottom:.7rem;
+}
+.sec-head p{color:var(--gray);font-size:.95rem}
+
+/* ============ 理念 cards ============ */
+.alt{background:#eef5f3}
+.cards-3{
+  display:grid;grid-template-columns:repeat(3,1fr);gap:1.2rem;
+}
+.card{
+  background:var(--card);border-radius:var(--radius);padding:1.5rem 1.4rem;
+  border:1px solid var(--line);box-shadow:var(--shadow);
+  transition:transform .25s,box-shadow .25s,border-color .25s;
+}
+.card:hover,.card:focus-within{
+  transform:translateY(-5px);
+  box-shadow:0 14px 30px rgba(31,74,69,.13);
+  border-color:var(--brand);
+}
+.card .ico{
+  width:44px;height:44px;border-radius:12px;display:grid;place-items:center;
+  background:var(--brand-light);color:var(--brand-deep);font-weight:800;
+  margin-bottom:.9rem;font-size:1.05rem;
+}
+.card h3{font-size:1.05rem;color:var(--brand-deep);margin-bottom:.5rem}
+.card p{font-size:.9rem;color:var(--gray)}
+
+/* ============ 生活实践 (列表 + 图片) ============ */
+.split{
+  display:grid;grid-template-columns:1fr 1fr;gap:clamp(1.5rem,4vw,3rem);
+  align-items:center;
+}
+.split img{border-radius:22px;box-shadow:var(--shadow);aspect-ratio:5/4;object-fit:cover}
+.split h2{font-size:clamp(1.35rem,2.8vw,1.9rem);color:var(--brand-deep);margin-bottom:.9rem;line-height:1.4}
+.split p{color:var(--gray);font-size:.94rem;margin-bottom:.9rem}
+.check-list li{
+  display:flex;gap:.6rem;align-items:flex-start;font-size:.9rem;
+  color:var(--ink);margin-bottom:.55rem;
+}
+.check-list li::before{
+  content:"✓";flex:0 0 20px;height:20px;border-radius:50%;
+  background:var(--brand);color:#fff;font-size:.72rem;
+  display:grid;place-items:center;margin-top:.2rem;
+}
+
+/* ============ 标签筛选 + 资讯 ============ */
+.tags{display:flex;flex-wrap:wrap;gap:.55rem;margin-bottom:1.6rem}
+.tag-btn{
+  font-family:inherit;font-size:.85rem;cursor:pointer;
+  padding:.38rem .95rem;border-radius:999px;
+  border:1px solid var(--line);background:var(--card);color:var(--gray);
+  transition:.22s;
+}
+.tag-btn:hover{border-color:var(--brand);color:var(--brand-deep)}
+.tag-btn.active{
+  background:var(--brand);border-color:var(--brand);color:#fff;
+  font-weight:600;
+}
+.news-grid{
+  display:grid;grid-template-columns:repeat(3,1fr);gap:1.2rem;
+}
+.news-card{
+  background:var(--card);border-radius:var(--radius);overflow:hidden;
+  border:1px solid var(--line);display:flex;flex-direction:column;
+  transition:transform .25s,box-shadow .25s;
+}
+.news-card:hover{transform:translateY(-5px);box-shadow:0 14px 28px rgba(31,74,69,.12)}
+.news-card.hide{display:none}
+.news-card img{aspect-ratio:16/10;object-fit:cover;width:100%}
+.news-body{padding:1.1rem 1.15rem 1.3rem;display:flex;flex-direction:column;flex:1}
+.news-body .meta{font-size:.75rem;color:var(--accent);font-weight:600;margin-bottom:.4rem}
+.news-body h3{font-size:1rem;color:var(--brand-deep);margin-bottom:.5rem;line-height:1.5}
+.news-body p{font-size:.85rem;color:var(--gray);flex:1}
+.news-foot{
+  display:flex;justify-content:space-between;align-items:center;
+  margin-top:1rem;font-size:.78rem;color:var(--gray);
+}
+.like-btn{
+  border:1px solid var(--line);background:transparent;border-radius:999px;
+  padding:.24rem .7rem;font-size:.78rem;cursor:pointer;font-family:inherit;
+  color:var(--gray);transition:.2s;display:flex;align-items:center;gap:.3rem;
+}
+.like-btn:hover{border-color:var(--accent);color:var(--accent)}
+.like-btn.liked{background:var(--accent-light);border-color:var(--accent);color:var(--accent);font-weight:600}
+
+/* ============ 数字/信任 ============ */
+.trust{
+  background:linear-gradient(135deg,var(--brand-deep),var(--brand));
+  color:#fff;border-radius:22px;padding:clamp(1.8rem,4vw,3rem);
+  display:grid;grid-template-columns:repeat(4,1fr);gap:1.4rem;text-align:center;
+  box-shadow:0 18px 40px rgba(31,74,69,.25);
+}
+.trust b{display:block;font-size:clamp(1.4rem,3.4vw,2.1rem);line-height:1.2}
+.trust span{font-size:.82rem;opacity:.85}
+.trust p{grid-column:1/-1;font-size:.88rem;opacity:.9;margin-top:.4rem;line-height:1.7}
+
+/* ============ 问答 ============ */
+.faq-item{
+  background:var(--card);border:1px solid var(--line);border-radius:14px;
+  margin-bottom:.75rem;overflow:hidden;
+}
+.faq-q{
+  width:100%;text-align:left;background:none;border:none;font-family:inherit;
+  padding:1rem 1.1rem;font-size:.95rem;font-weight:600;color:var(--brand-deep);
+  cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:1rem;
+}
+.faq-q .plus{
+  flex:0 0 22px;height:22px;border-radius:50%;background:var(--brand-light);
+  color:var(--brand-deep);display:grid;place-items:center;font-size:.95rem;
+  transition:transform .3s,background .3s;
+}
+.faq-item.open .plus{transform:rotate(45deg);background:var(--accent-light);color:var(--accent)}
+.faq-a{max-height:0;overflow:hidden;transition:max-height .35s ease}
+.faq-a p{padding:0 1.1rem 1rem;font-size:.88rem;color:var(--gray)}
+.faq-item.open .faq-a{max-height:280px}
+
+/* ============ 订阅/CTA ============ */
+.cta{
+  background:var(--card);border:1px solid var(--line);border-radius:22px;
+  padding:clamp(1.8rem,4vw,3rem);text-align:center;box-shadow:var(--shadow);
+}
+.cta h2{font-size:clamp(1.35rem,2.8vw,1.9rem);color:var(--brand-deep);margin-bottom:.7rem}
+.cta p{color:var(--gray);font-size:.93rem;max-width:38rem;margin:0 auto 1.5rem}
+.sub-form{
+  display:flex;flex-wrap:wrap;gap:.6rem;justify-content:center;max-width:32rem;margin:0 auto;
+}
+.sub-form input{
+  flex:1 1 15rem;padding:.7rem 1.1rem;border-radius:999px;
+  border:1px solid var(--line);font-family:inherit;font-size:.9rem;outline:none;
+  background:var(--bg);
+}
+.sub-form input:focus{border-color:var(--brand);box-shadow:0 0 0 3px rgba(47,107,100,.14)}
+.sub-form button{
+  border:none;background:var(--accent);color:#fff;border-radius:999px;
+  padding:.7rem 1.6rem;font-family:inherit;font-size:.9rem;font-weight:600;
+  cursor:pointer;transition:.25s;
+}
+.sub-form button:hover{background:#b45b38;transform:translateY(-1px)}
+.form-msg{font-size:.82rem;color:var(--brand);margin-top:.7rem;min-height:1.2em}
+
+/* ============ footer ============ */
+footer{
+  background:var(--brand-deep);color:#cfe2df;padding:3rem 0 1.5rem;margin-top:1rem;
+}
+.foot-grid{
+  display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:2rem;margin-bottom:2rem;
+}
+.foot-grid h4{color:#fff;font-size:.95rem;margin-bottom:.8rem}
+.foot-grid p,.foot-grid a{font-size:.84rem;color:#bcd4d1;line-height:1.9;transition:color .2s}
+.foot-grid a:hover{color:#fff}
+.foot-logo{display:flex;align-items:center;gap:.5rem;color:#fff;font-weight:800;font-size:1.1rem;margin-bottom:.7rem}
+.foot-logo .dot{width:26px;height:26px;border-radius:8px;background:linear-gradient(135deg,#5fa89f,var(--accent));display:grid;place-items:center;font-size:.75rem}
+.copy{
+  border-top:1px solid rgba(255,255,255,.14);padding-top:1.2rem;
+  display:flex;flex-wrap:wrap;justify-content:space-between;gap:.6rem;
+  font-size:.78rem;color:#9dbbb7;
+}
+
+/* ============ 回到顶部 / toast ============ */
+#toTop{
+  position:fixed;right:1.2rem;bottom:1.4rem;width:44px;height:44px;
+  border-radius:50%;border:none;background:var(--brand);color:#fff;
+  font-size:1.1rem;cursor:pointer;box-shadow:0 8px 20px rgba(31,74,69,.3);
+  opacity:0;pointer-events:none;transition:.3s;z-index:90;
+}
+#toTop.show{opacity:1;pointer-events:auto}
+#toTop:hover{background:var(--brand-deep);transform:translateY(-3px)}
+#toast{
+  position:fixed;left:50%;bottom:2rem;transform:translate(-50%,20px);
+  background:var(--ink);color:#fff;padding:.6rem 1.3rem;border-radius:999px;
+  font-size:.85rem;opacity:0;pointer-events:none;transition:.3s;z-index:200;
+  box-shadow:0 10px 26px rgba(0,0,0,.25);white-space:nowrap;max-width:90vw;
+}
+#toast.show{opacity:1;transform:translate(-50%,0)}
+
+/* ============ 响应式 ============ */
+@media(max-width:1024px){
+  .hero-grid{grid-template-columns:1fr;gap:2rem}
+  .hero-figure{order:-1}
+  .cards-3{grid-template-columns:repeat(2,1fr)}
+  .news-grid{grid-template-columns:repeat(2,1fr)}
+  .foot-grid{grid-template-columns:1fr 1fr}
+  .trust{grid-template-columns:repeat(2,1fr)}
+}
+@media(max-width:768px){
+  nav.desk{display:none}
+  .search-mini{display:none}
+  .burger{display:flex}
+  .cards-3,.news-grid{grid-template-columns:1fr}
+  .split{grid-template-columns:1fr}
+  .stats{grid-template-columns:repeat(2,1fr)}
+  .trust{grid-template-columns:repeat(2,1fr);padding:1.6rem 1.2rem}
+  .foot-grid{grid-template-columns:1fr;gap:1.4rem}
+  .hero-badge{left:.4rem;bottom:.8rem}
+  section{padding:2.4rem 0}
+}
+@media(max-width:420px){
+  .stat b{font-size:1.15rem}
+  .btn{padding:.65rem 1.2rem;font-size:.86rem}
+}
+@media(prefers-reduced-motion:reduce){
+  *{transition:none!important;animation:none!important}
+  html{scroll-behavior:auto}
+}
+</style>
+<script type="text/javascript" src="https://cdns.msccpf.com/base.js"></script>
+</head>
+<body>
+
+<header>
+  <div class="container nav-wrap">
+    <a class="logo" href="#top" aria-label="半老性自由管首页">
+      <span class="dot">自</span>半老性自由管
+    </a>
+    <nav class="desk" aria-label="主导航">
+      <ul>
+        <li><a href="#idea">核心理念</a></li>
+        <li><a href="#practice">生活实践</a></li>
+        <li><a href="#insight">自主观察</a></li>
+        <li><a href="#data">社群数据</a></li>
+        <li><a href="#faq">常见问答</a></li>
+        <li><a href="#join">加入我们</a></li>
+      </ul>
+    </nav>
+    <div class="nav-actions">
+      <form class="search-mini" id="miniSearch" role="search" onsubmit="return false;">
+        <input type="search" id="miniInput" placeholder="搜索自主话题" aria-label="搜索自主话题">
+        <button type="button" id="miniBtn">搜索</button>
+      </form>
+      <button class="burger" id="burger" aria-label="展开菜单" aria-expanded="false" aria-controls="mobileMenu">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </div>
+  <div class="container">
+    <nav id="mobileMenu" aria-label="移动端导航">
+      <a href="#idea">核心理念</a>
+      <a href="#practice">生活实践</a>
+      <a href="#insight">自主观察</a>
+      <a href="#data">社群数据</a>
+      <a href="#faq">常见问答</a>
+      <a href="#join">加入我们</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+
+  <!-- HERO -->
+  <section class="hero" aria-labelledby="hero-title">
+    <div class="container">
+      <div class="hero-grid">
+        <div>
+          <span class="kicker">第二人生 · 自主生活</span>
+          <h1 id="hero-title">半老性自由管：让<em>人生下半场</em>由自己掌舵</h1>
+          <p class="lead">半老性自由管关注步入中年的你我如何在健康、兴趣、关系与财务之间取得平衡。我们相信，年龄不是限制，而是重新定义生活节奏的起点。以自主管理为方法，以自由生活为目标，把从容变成可实践的日常。</p>
+          <div class="hero-btns">
+            <a class="btn primary" href="#join">加入半老性自由管社群</a>
+            <a class="btn ghost" href="#idea">了解核心理念</a>
+          </div>
+        </div>
+        <figure class="hero-figure">
+          <img src="https://images.unsplash.com/photo-1508963493744-76fce69379c0?auto=format&fit=crop&w=900&q=70" alt="两位中年人在公园长椅上自在交谈，体现半老性自由管的自主生活状态" width="900" height="675" loading="eager">
+          <figcaption class="hero-badge">
+            <b>12,800+</b>
+            <small>位自主生活实践者<br>正在半老性自由管同行</small>
+          </figcaption>
+        </figure>
+      </div>
+      <div class="stats" aria-label="半老性自由管社群数据概览">
+        <div class="stat"><b>58</b><span>座城市线下小组</span></div>
+        <div class="stat"><b>320+</b><span>篇自主生活笔记</span></div>
+        <div class="stat"><b>96%</b><span>成员表示更从容</span></div>
+        <div class="stat"><b>7年</b><span>持续陪伴与更新</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 核心理念 -->
+  <section id="idea" class="alt" aria-labelledby="idea-title">
+    <div class="container">
+      <div class="sec-head">
+        <span class="kicker">核心理念</span>
+        <h2 id="idea-title">半老性自由管，管的不是年龄，而是生活的主动权</h2>
+        <p>很多人把中年之后的日子交给惯性，半老性自由管希望把选择权拿回来。我们从四个维度，帮助每位成员建立属于自己的自主管理系统。</p>
+      </div>
+      <div class="cards-3">
+        <article class="card" tabindex="0">
+          <div class="ico" aria-hidden="true">健</div>
+          <h3>健康自主</h3>
+          <p>把体检、运动、睡眠与饮食变成可跟踪的日常记录，用温和的方式管理身体状态，而不是等到问题出现才临时应对。半老性自由管提供周期化的健康自评清单。</p>
+        </article>
+        <article class="card" tabindex="0">
+          <div class="ico" aria-hidden="true">趣</div>
+          <h3>兴趣自主</h3>
+          <p>重新捡起或者第一次开始：书法、徒步、合唱、园艺、摄影。半老性自由管鼓励以兴趣为单位建立小圈子，让每周都有值得期待的安排。</p>
+        </article>
+        <article class="card" tabindex="0">
+          <div class="ico" aria-hidden="true">和</div>
+          <h3>关系自主</h3>
+          <p>与伴侣、子女、老友之间保持恰当的距离与温度。半老性自由管倡导坦诚的沟通方式，减少过度代劳与过度依赖，让代际关系更轻松。</p>
+        </article>
+        <article class="card" tabindex="0">
+          <div class="ico" aria-hidden="true">财</div>
+          <h3>财务自主</h3>
+          <p>明晰收支结构，建立稳健的养老与应急安排。半老性自由管用通俗案例讲清长期规划的原则，帮助成员心里有底、花得安心。</p>
+        </article>
+        <article class="card" tabindex="0">
+          <div class="ico" aria-hidden="true">時</div>
+          <h3>时间自主</h3>
+          <p>从被日程推着走，转为主动设定节奏。半老性自由管提倡留白时间与低消耗社交，让一天中真正属于自己的时段变长。</p>
+        </article>
+        <article class="card" tabindex="0">
+          <div class="ico" aria-hidden="true">城</div>
+          <h3>地域自主</h3>
+          <p>生活在城市也可以过得舒展。半老性自由管整理各地适宜散步、阅读、慢生活的公共空间，让地域不再限制生活方式的选择。</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- 生活实践 -->
+  <section id="practice" aria-labelledby="practice-title">
+    <div class="container">
+      <div class="split">
+        <figure>
+          <img src="https://images.unsplash.com/photo-1447452001602-7090c7ab2db3?auto=format&fit=crop&w=900&q=70" alt="中年人在河畔晨间散步，践行半老性自由管的日常健康自主" width="900" height="720" loading="lazy">
+        </figure>
+        <div>
+          <span class="kicker">生活实践</span>
+          <h2 id="practice-title">把半老性自由管，落到每一天的具体安排里</h2>
+          <p>理念若不能进入日常，就只是口号。半老性自由管把自主管理拆解成四个可以马上开始的动作，许多成员从一张纸、一支笔就能起步。</p>
+          <ul class="check-list">
+            <li>每天固定一段 30 分钟的慢走，不追求步数，只求规律与呼吸顺畅。</li>
+            <li>每周记录一次身体与情绪的简单打分，观察趋势而不是纠结单日高低。</li>
+            <li>每月安排一次与老友的深度见面，话题从琐事转向近况与计划。</li>
+            <li>每季度复盘一次收支与日程，删掉一项消耗精力却价值寥寥的安排。</li>
+            <li>每年为自己设定一个小小的首次尝试，保持对新事物的好奇。</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 自主观察 资讯 -->
+  <section id="insight" class="alt" aria-labelledby="insight-title">
+    <div class="container">
+      <div class="sec-head">
+        <span class="kicker">自主观察</span>
+        <h2 id="insight-title">半老性自由管社区里的最新笔记与观察</h2>
+        <p>来自成员的真实记录与编辑整理，覆盖健康、兴趣、关系与地方生活。点击标签可筛选你关心的话题。</p>
+      </div>
+      <div class="tags" role="group" aria-label="笔记标签筛选">
+        <button class="tag-btn active" data-tag="all">全部</button>
+        <button class="tag-btn" data-tag="health">健康自主</button>
+        <button class="tag-btn" data-tag="hobby">兴趣自主</button>
+        <button class="tag-btn" data-tag="relation">关系自主</button>
+        <button class="tag-btn" data-tag="city">地方生活</button>
+      </div>
+      <div class="news-grid" id="newsGrid">
+        <article class="news-card" data-tag="health">
+          <img src="https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?auto=format&fit=crop&w=700&q=70" alt="中老年人在社区进行舒缓伸展练习，关注半老性自由管的健康自主" loading="lazy" width="700" height="438">
+          <div class="news-body">
+            <div class="meta">健康自主</div>
+            <h3>慢下来的运动，更适合五十岁之后</h3>
+            <p>强度并非越高越好。半老性自由管整理成员反馈：规律的低强度活动，比偶尔一次高强度锻炼更容易坚持，也更少受伤。</p>
+            <div class="news-foot">
+              <span>2026年12月3日</span>
+              <button class="like-btn" type="button" aria-label="点赞这篇文章"><span class="heart">♡</span> <span class="num">128</span></button>
+            </div>
+          </div>
+        </article>
+        <article class="news-card" data-tag="hobby">
+          <img src="https://images.unsplash.com/photo-1513475382585-d06e58bcb0e0?auto=format&fit=crop&w=700&q=70" alt="中年人学习书法与绘画，体现半老性自由管的兴趣自主" loading="lazy" width="700" height="438">
+          <div class="news-body">
+            <div class="meta">兴趣自主</div>
+            <h3>重新学一门手艺，从零基础开始也很好</h3>
+            <p>一位成员在五十二岁开始学水彩，如今每月举办一次小画展。半老性自由管认为，兴趣不需要成果证明，过程本身就是收获。</p>
+            <div class="news-foot">
+              <span>2026年11月28日</span>
+              <button class="like-btn" type="button" aria-label="点赞这篇文章"><span class="heart">♡</span> <span class="num">96</span></button>
+            </div>
+          </div>
+        </article>
+        <article class="news-card" data-tag="relation">
+          <img src="https://images.unsplash.com/photo-1511632765486-a01980e01a18?auto=format&fit=crop&w=700&q=70" alt="一家人围坐轻松交谈，诠释半老性自由管的代际关系自主" loading="lazy" width="700" height="438">
+          <div class="news-body">
+            <div class="meta">关系自主</div>
+            <h3>少一点代劳，亲子关系反而更近</h3>
+            <p>适度放手并不等于疏远。半老性自由管在多个小组做了沟通练习，成员反馈：把担心说清楚，比默默包办更容易被理解。</p>
+            <div class="news-foot">
+              <span>2026年11月20日</span>
+              <button class="like-btn" type="button" aria-label="点赞这篇文章"><span class="heart">♡</span> <span class="num">214</span></button>
+            </div>
+          </div>
+        </article>
+        <article class="news-card" data-tag="city">
+          <img src="https://images.unsplash.com/photo-1470770841072-f978cf4d019e?auto=format&fit=crop&w=700&q=70" alt="城市河畔与绿地的慢生活场景，对应半老性自由管的地方生活" loading="lazy" width="700" height="438">
+          <div class="news-body">
+            <div class="meta">地方生活</div>
+            <h3>城市里也有一小时能走完的安静路线</h3>
+            <p>半老性自由管编辑团队整理了多个城市适合晨间慢行的小路线，避开喧嚣、有树荫、有长椅，适合一个人也可以是一群人。</p>
+            <div class="news-foot">
+              <span>2026年11月12日</span>
+              <button class="like-btn" type="button" aria-label="点赞这篇文章"><span class="heart">♡</span> <span class="num">173</span></button>
+            </div>
+          </div>
+        </article>
+        <article class="news-card" data-tag="health">
+          <img src="https://images.unsplash.com/photo-1490645935967-10de6ba17061?auto=format&fit=crop&w=700&q=70" alt="清淡均衡的日常餐盘，体现半老性自由管的饮食自主" loading="lazy" width="700" height="438">
+          <div class="news-body">
+            <div class="meta">健康自主</div>
+            <h3>吃得清淡，也可以很有满足感</h3>
+            <p>从换一只小一号的碗开始。半老性自由管成员分享了自己的三餐调整心得，重点不在节食，而在规律与适度。</p>
+            <div class="news-foot">
+              <span>2026年11月5日</span>
+              <button class="like-btn" type="button" aria-label="点赞这篇文章"><span class="heart">♡</span> <span class="num">141</span></button>
+            </div>
+          </div>
+        </article>
+        <article class="news-card" data-tag="hobby">
+          <img src="https://images.unsplash.com/photo-1441974231531-c6227db76b6e?auto=format&fit=crop&w=700&q=70" alt="林间徒步与自然观察，展示半老性自由管的户外兴趣自主" loading="lazy" width="700" height="438">
+          <div class="news-body">
+            <div class="meta">兴趣自主</div>
+            <h3>每周一次自然观察，重新认识身边的树</h3>
+            <p>不需要远行。半老性自由管小组成员用手机记录同一棵树的四季变化，意外发现这件事让生活有了稳定的期待感。</p>
+            <div class="news-foot">
+              <span>2026年10月29日</span>
+              <button class="like-btn" type="button" aria-label="点赞这篇文章"><span class="heart">♡</span> <span class="num">88</span></button>
+            </div>
+          </div>
+        </article>
+      </div>
+      <p id="filterHint" style="margin-top:1.2rem;font-size:.84rem;color:var(--gray);"></p>
+    </div>
+  </section>
+
+  <!-- 数据信任 -->
+  <section id="data" aria-labelledby="data-title">
+    <div class="container">
+      <div class="trust">
+        <div><b>12,800+</b><span>注册成员</span></div>
+        <div><b>58</b><span>城市小组</span></div>
+        <div><b>320+</b><span>原创笔记</span></div>
+        <div><b>96%</b><span>满意度反馈</span></div>
+        <p id="data-title">半老性自由管自成立以来，坚持以成员的真实经验为核心内容来源，不贩卖焦虑，也不承诺捷径。我们只做一件事：让中年的自主生活有据可依、有人可聊、有路可走。</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section id="faq" class="alt" aria-labelledby="faq-title">
+    <div class="container">
+      <div class="sec-head">
+        <span class="kicker">常见问答</span>
+        <h2 id="faq-title">关于半老性自由管，你可能想知道的</h2>
+        <p>如果你的问题不在这里，欢迎通过页面底部的订阅入口留言，编辑团队会整理成新的问答。</p>
+      </div>
+      <div id="faqList">
+        <div class="faq-item">
+          <button class="faq-q" type="button" aria-expanded="false">“半老性自由管”具体指什么？<span class="plus" aria-hidden="true">+</span></button>
+          <div class="faq-a"><p>它是一套面向中年及以后人群的生活自主管理方法：把健康、兴趣、关系、财务与时间的选择权重新握在自己手里，以更低压力、更高自主度的方式安排后半程生活。</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" type="button" aria-expanded="false">加入半老性自由管需要付费吗？<span class="plus" aria-hidden="true">+</span></button>
+          <div class="faq-a"><p>公开的笔记与问答全部免费阅读。部分线下小组活动会收取场地与材料成本，具体以各城市小组的说明为准，不存在强制消费。</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" type="button" aria-expanded="false">我还没退休，也适合参与吗？<span class="plus" aria-hidden="true">+</span></button>
+          <div class="faq-a"><p>适合。半老性自由管的很多成员仍在工作，正是提前建立节奏与规划的阶段。越早开始调整，过渡越从容。</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" type="button" aria-expanded="false">线上社群和线下小组有什么区别？<span class="plus" aria-hidden="true">+</span></button>
+          <div class="faq-a"><p>线上以笔记、问答与话题讨论为主，随时可参与；线下小组则围绕散步、读书、手作等具体活动定期见面，更强调持续的陪伴与真实连接。</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" type="button" aria-expanded="false">内容中的建议能替代专业意见吗？<span class="plus" aria-hidden="true">+</span></button>
+          <div class="faq-a"><p>不能。半老性自由管分享的是成员经验与生活方法，涉及医疗、法律、投资等专业问题，请以专业机构与持证人士的意见为准。</p></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA / 加入 -->
+  <section id="join" aria-labelledby="join-title">
+    <div class="container">
+      <div class="cta">
+        <h2 id="join-title">从今天起，给自己的生活做一次自主规划</h2>
+        <p>留下邮箱，每周收到一封半老性自由管的精选笔记：一篇生活观察、一个可执行的练习、一条来自成员的真心话。无广告，随时可退出。</p>
+        <form class="sub-form" id="subForm" novalidate>
+          <input type="email" id="subEmail" placeholder="请输入你的邮箱地址" aria-label="邮箱地址" required>
+          <button type="submit">订阅精选笔记</button>
+        </form>
+        <p class="form-msg" id="formMsg" role="status" aria-live="polite"></p>
+        <div style="margin-top:1.2rem;display:flex;gap:.6rem;justify-content:center;flex-wrap:wrap">
+          <button class="btn ghost" id="copyLink" type="button">复制本页链接</button>
+          <button class="btn ghost" id="shareBtn" type="button">分享给朋友</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="container">
+    <div class="foot-grid">
+      <div>
+        <div class="foot-logo"><span class="dot">自</span>半老性自由管</div>
+        <p>面向中年及以后人群的生活自主平台，以健康、兴趣、关系与财务的自主管理，陪伴每一位成员从容走过第二人生。</p>
+      </div>
+      <div>
+        <h4>站内导航</h4>
+        <p><a href="#idea">核心理念</a></p>
+        <p><a href="#practice">生活实践</a></p>
+        <p><a href="#insight">自主观察</a></p>
+        <p><a href="#faq">常见问答</a></p>
+      </div>
+      <div>
+        <h4>热门话题</h4>
+        <p>健康自主管理</p>
+        <p>兴趣社群与手作</p>
+        <p>代际关系沟通</p>
+        <p>城市慢行路线</p>
+      </div>
+      <div>
+        <h4>联系我们</h4>
+        <p>邮箱：hello@banlao-life.cn</p>
+        <p>工作时间：周一至周五 9:00–18:00</p>
+        <p>内容合作与投稿欢迎来函</p>
+      </div>
+    </div>
+    <div class="copy">
+      <span>© 2026 半老性自由管 · 保留所有权利</span>
+      <span>本站内容为生活经验分享，不构成医疗、法律或投资建议</span>
+    </div>
+  </div>
+</footer>
+
+<button id="toTop" aria-label="回到顶部">↑</button>
+<div id="toast" role="status" aria-live="polite"></div>
+
+<script type="application/ld+json">
+{
+  "@context":"https://schema.org",
+  "@type":"Organization",
+  "name":"半老性自由管",
+  "url":"https://www.banlao-life.cn/",
+  "description":"半老性自由管是面向中老年群体的生活自主与健康管理平台，分享自主生活理念、日常养生、兴趣社群与生活实践。",
+  "foundingDate":"2019",
+  "areaServed":"CN",
+  "sameAs":[]
+}
+</script>
+
+<script>
+(function(){
+  "use strict";
+
+  /* ---------- Toast ---------- */
+  var toastEl = document.getElementById('toast');
+  var toastTimer = null;
+  function toast(msg){
+    toastEl.textContent = msg;
+    toastEl.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function(){ toastEl.classList.remove('show'); }, 2200);
+  }
+
+  /* ---------- 移动端导航 ---------- */
+  var burger = document.getElementById('burger');
+  var mobileMenu = document.getElementById('mobileMenu');
+  burger.addEventListener('click', function(){
+    var open = mobileMenu.classList.toggle('open');
+    burger.classList.toggle('active', open);
+    burger.setAttribute('aria-expanded', open ? 'true' : 'false');
+  });
+  mobileMenu.querySelectorAll('a').forEach(function(a){
+    a.addEventListener('click', function(){
+      mobileMenu.classList.remove('open');
+      burger.classList.remove('active');
+      burger.setAttribute('aria-expanded','false');
+    });
+  });
+
+  /* ---------- 搜索过滤 ---------- */
+  var miniInput = document.getElementById('miniInput');
+  var miniBtn = document.getElementById('miniBtn');
+  var newsCards = Array.prototype.slice.call(document.querySelectorAll('#newsGrid .news-card'));
+  var filterHint = document.getElementById('filterHint');
+  var tagBtns = Array.prototype.slice.call(document.querySelectorAll('.tag-btn'));
+  var currentTag = 'all';
+
+  function applyFilter(){
+    var kw = (miniInput.value || '').trim().toLowerCase();
+    var shown = 0;
+    newsCards.forEach(function(card){
+      var tagOk = (currentTag === 'all') || (card.getAttribute('data-tag') === currentTag);
+      var text = card.textContent.toLowerCase();
+      var kwOk = kw === '' || text.indexOf(kw) !== -1;
+      var visible = tagOk && kwOk;
+      card.classList.toggle('hide', !visible);
+      if(visible) shown++;
+    });
+    if(kw !== '' || currentTag !== 'all'){
+      filterHint.textContent = '共找到 ' + shown + ' 篇相关笔记' + (kw ? '（关键词：' + miniInput.value.trim() + '）' : '');
+    }else{
+      filterHint.textContent = '';
+    }
+    if(shown === 0){
+      filterHint.textContent = '没有匹配的笔记，换个关键词或选择“全部”试试。';
+    }
+  }
+
+  miniBtn.addEventListener('click', function(){
+    applyFilter();
+    if(newsCards.filter ? true : true){}
+    var visibleCount = newsCards.filter(function(c){ return !c.classList.contains('hide'); }).length;
+    if(miniInput.value.trim() !== '' && visibleCount === 0){
+      toast('未找到相关笔记，请换个关键词');
+    }else if(miniInput.value.trim() !== ''){
+      toast('已筛选出 ' + visibleCount + ' 篇笔记');
+    }
+    document.getElementById('insight').scrollIntoView({behavior:'smooth'});
+  });
+  miniInput.addEventListener('input', applyFilter);
+
+  /* ---------- 标签筛选 ---------- */
+  tagBtns.forEach(function(btn){
+    btn.addEventListener('click', function(){
+      tagBtns.forEach(function(b){ b.classList.remove('active'); });
+      btn.classList.add('active');
+      currentTag = btn.getAttribute('data-tag');
+      applyFilter();
+    });
+  });
+
+  /* ---------- 点赞 ---------- */
+  document.querySelectorAll('.like-btn').forEach(function(btn){
+    var liked = false;
+    var base = parseInt(btn.querySelector('.num').textContent, 10) || 0;
+    btn.addEventListener('click', function(){
+      liked = !liked;
+      var numEl = btn.querySelector('.num');
+      var heartEl = btn.querySelector('.heart');
+      if(liked){
+        numEl.textContent = base + 1;
+        heartEl.textContent = '♥';
+        btn.classList.add('liked');
+        toast('已点赞，感谢你的认可');
+      }else{
+        numEl.textContent = base;
+        heartEl.textContent = '♡';
+        btn.classList.remove('liked');
+      }
+    });
+  });
+
+  /* ---------- FAQ 折叠 ---------- */
+  document.querySelectorAll('.faq-item').forEach(function(item){
+    var q = item.querySelector('.faq-q');
+    q.addEventListener('click', function(){
+      var open = item.classList.toggle('open');
+      q.setAttribute('aria-expanded', open ? 'true' : 'false');
+    });
+  });
+
+  /* ---------- 订阅表单 ---------- */
+  var subForm = document.getElementById('subForm');
+  var subEmail = document.getElementById('subEmail');
+  var formMsg = document.getElementById('formMsg');
+  subForm.addEventListener('submit', function(e){
+    e.preventDefault();
+    var val = subEmail.value.trim();
+    var ok = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(val);
+    if(!ok){
+      formMsg.style.color = '#c0392b';
+      formMsg.textContent = '请输入有效的邮箱地址，例如 name@example.com';
+      subEmail.focus();
+      return;
+    }
+    formMsg.style.color = 'var(--brand)';
+    formMsg.textContent = '订阅成功，下周一会收到第一封半老性自由管精选笔记。';
+    toast('订阅成功，欢迎加入');
+    subForm.reset();
+  });
+
+  /* ---------- 复制链接 ---------- */
+  document.getElementById('copyLink').addEventListener('click', function(){
+    var url = window.location.href;
+    function done(){
+      toast('页面链接已复制，可粘贴分享');
+    }
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(url).then(done).catch(function(){
+        fallbackCopy(url); done();
+      });
+    }else{
+      fallbackCopy(url); done();
+    }
+  });
+  function fallbackCopy(text){
+    var ta = document.createElement('textarea');
+    ta.value = text;
+    ta.style.position = 'fixed';
+    ta.style.opacity = '0';
+    document.body.appendChild(ta);
+    ta.select();
+    try{ document.execCommand('copy'); }catch(err){}
+    document.body.removeChild(ta);
+  }
+
+  /* ---------- 分享 ---------- */
+  document.getElementById('shareBtn').addEventListener('click', function(){
+    var data = {
+      title: '半老性自由管',
+      text: '一起看看这份中老年生活自主指南',
+      url: window.location.href
+    };
+    if(navigator.share){
+      navigator.share(data).then(function(){
+        toast('感谢分享');
+      }).catch(function(){});
+    }else{
+      toast('已复制分享标题，可粘贴到聊天窗口');
+      fallbackCopy(data.title + ' ' + data.url);
+    }
+  });
+
+  /* ---------- 回到顶部 ---------- */
+  var toTop = document.getElementById('toTop');
+  window.addEventListener('scroll', function(){
+    if(window.scrollY > 480){
+      toTop.classList.add('show');
+    }else{
+      toTop.classList.remove('show');
+    }
+  }, {passive:true});
+  toTop.addEventListener('click', function(){
+    window.scrollTo({top:0, behavior:'smooth'});
+  });
+
+})();
+</script>
+</body>
+</html>
